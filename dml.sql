@@ -1,4 +1,20 @@
+-- Unity Care Clinic: seed data, 20 rows per table.
+-- Run after ddl.sql. Re-running this file first empties the tables,
+-- so the seed always ends in the same state (demo data only).
+
 USE UCC;
+
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE prescriptions;
+TRUNCATE TABLE appointments;
+TRUNCATE TABLE admissions;
+TRUNCATE TABLE staff;
+TRUNCATE TABLE doctors;
+TRUNCATE TABLE patients;
+TRUNCATE TABLE medications;
+TRUNCATE TABLE rooms;
+TRUNCATE TABLE departments;
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- 20 departments
 INSERT INTO departments (department_name, location) VALUES
@@ -70,7 +86,7 @@ INSERT INTO medications (medication_name, dosage) VALUES
 ('Lorazepam','1mg');
 
 -- 20 doctors
-INSERT INTO doctors (first_name, last_name, specialiazation, phone_number, email, department_id) VALUES
+INSERT INTO doctors (first_name, last_name, specialization, phone_number, email, department_id) VALUES
 ('James','Adams','Cardiology','555-0101','j.adams@example.com',1),
 ('Linda','Baker','Neurology','555-0102','l.baker@example.com',2),
 ('Robert','Clark','Oncology','555-0103','r.clark@example.com',3),
